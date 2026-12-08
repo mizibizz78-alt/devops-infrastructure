@@ -1,7 +1,7 @@
 # Copy this file to terraform.tfvars (which is gitignored) and customize your values.
 # NEVER commit terraform.tfvars or private keys to Git.
 
-aws_region   = "eu-west-1"
+aws_region   = "eu-north-1"
 project_name = "devops-e2e"
 environment  = "lab"
 owner        = "your-username"

@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region where the DevOps infrastructure will be provisioned."
   type        = string
-  default     = "eu-west-1"
+  default     = "eu-north-1"
 }
 
 variable "project_name" {

@@ -40,7 +40,7 @@ terraform plan -out=tfplan
 terraform apply tfplan
 ```
 
-## Estimated Monthly Cost (`eu-west-1` On-Demand)
+## Estimated Monthly Cost (`eu-north-1` On-Demand)
 | Resource | Spec | Est. Hourly | Est. Monthly (730h) | Est. Lab (4h/day, 20d) |
 |---|---|---:|---:|---:|
 | EC2 `t3.large` | 2 vCPU, 8 GiB RAM | ~\$0.0912 | ~\$66.58 | ~\$7.30 |
