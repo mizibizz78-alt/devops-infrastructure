@@ -1,0 +1,32 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+# Optional Local Ubuntu 24.04 LTS VM running the EXACT EC2 bootstrap.sh script.
+# Preserves devops-infrastructure/ Terraform for AWS without modification.
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.hostname = "devops-e2e-local"
+
+  # Forward Jenkins, Argo CD, DEV/QA/PRD app NodePorts, and Grafana to localhost
+  config.vm.network "forwarded_port", guest: 8080,  host: 8080,  host_ip: "127.0.0.1"
+  config.vm.network "forwarded_port", guest: 30443, host: 30443, host_ip: "127.0.0.1"
+  config.vm.network "forwarded_port", guest: 30080, host: 30080, host_ip: "127.0.0.1"
+  config.vm.network "forwarded_port", guest: 30081, host: 30081, host_ip: "127.0.0.1"
+  config.vm.network "forwarded_port", guest: 30082, host: 30082, host_ip: "127.0.0.1"
+  config.vm.network "forwarded_port", guest: 30300, host: 30300, host_ip: "127.0.0.1"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name   = "devops-e2e-ubuntu2404"
+    vb.cpus   = 2
+    vb.memory = 6144
+  end
+
+  # Reuse the exact EC2 bootstrap script with pinned versions and zero credentials
+  config.vm.provision "shell",
+    path: "../scripts/bootstrap.sh",
+    env: {
+      "K3S_VERSION"    => "v1.31.4+k3s1",
+      "HELM_VERSION"   => "v3.16.4",
+      "ARGOCD_VERSION" => "v2.13.3"
+    }
+end

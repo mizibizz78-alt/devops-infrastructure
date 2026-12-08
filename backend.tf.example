@@ -1,0 +1,19 @@
+# Optional Remote S3 Backend Template (Terraform >= 1.10 native S3 locking)
+# Do NOT enable until an encrypted, versioned, public-access-blocked S3 bucket
+# has been explicitly approved and created in eu-north-1.
+#
+# Migration steps after bucket approval & creation:
+#   1. Copy this file to backend.tf and set your unique bucket name.
+#   2. Export temporary AWS credentials: aws configure export-credentials --format process
+#   3. Run: terraform init -migrate-state
+#   4. Securely delete local terraform.tfstate* after verifying remote state.
+
+terraform {
+  backend "s3" {
+    bucket       = "REPLACE-WITH-UNIQUE-STATE-BUCKET-213005830810-eu-north-1"
+    key          = "devops-e2e/lab/terraform.tfstate"
+    region       = "eu-north-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

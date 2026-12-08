@@ -39,17 +39,19 @@ output "ssh_command" {
 }
 
 output "ssh_tunnel_command" {
-  description = "Recommended SSH tunnel forwarding Jenkins (8080), Argo CD (8443), and Grafana (3000) securely over SSH."
-  value       = "ssh -i ${var.ssh_private_key_path} -L 8080:127.0.0.1:8080 -L 8443:127.0.0.1:30443 -L 3000:127.0.0.1:30300 ubuntu@${aws_instance.devops_server.public_ip}"
+  description = "Recommended SSH tunnel forwarding Control Center (8888), Jenkins (8080), Argo CD (8443), Grafana (3000), and DEV/QA/PRD (30080-30082) securely over SSH."
+  value       = "ssh -i ${var.ssh_private_key_path} -L 8888:127.0.0.1:8888 -L 8080:127.0.0.1:8080 -L 8443:127.0.0.1:30443 -L 3000:127.0.0.1:30300 -L 30080:127.0.0.1:30080 -L 30081:127.0.0.1:30081 -L 30082:127.0.0.1:30082 ubuntu@${aws_instance.devops_server.public_ip}"
 }
 
 output "service_endpoints" {
-  description = "Direct service endpoints (accessible only from allowed_cidr when enabled)."
+  description = "Preferred SSH-tunneled localhost endpoints (use scripts/open-lab.ps1) and optional /32 NodePort endpoints."
   value = {
-    jenkins_url = "http://${aws_instance.devops_server.public_ip}:8080"
-    argocd_url  = "https://${aws_instance.devops_server.public_ip}:30443"
-    app_dev_url = "http://${aws_instance.devops_server.public_ip}:30080"
-    app_qa_url  = "http://${aws_instance.devops_server.public_ip}:30081"
-    app_prd_url = "http://${aws_instance.devops_server.public_ip}:30082"
+    control_center_tunnel = "http://localhost:8888"
+    jenkins_tunnel        = "http://localhost:8080"
+    argocd_tunnel         = "https://localhost:8443"
+    grafana_tunnel        = "http://localhost:3000"
+    app_dev_url           = "http://${aws_instance.devops_server.public_ip}:30080"
+    app_qa_url            = "http://${aws_instance.devops_server.public_ip}:30081"
+    app_prd_url           = "http://${aws_instance.devops_server.public_ip}:30082"
   }
 }

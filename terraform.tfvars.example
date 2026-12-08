@@ -15,18 +15,19 @@ vpc_cidr           = "10.20.0.0/16"
 public_subnet_cidr = "10.20.1.0/24"
 availability_zone  = "" # Leave blank to auto-select the first available AZ
 
-# Compute
-instance_type       = "t3.large"
+# Compute (AWS Free Plan eligible in eu-north-1)
+instance_type       = "m7i-flex.large"
 root_volume_size_gb = 40
 
 # SSH key pair (generate locally first: ssh-keygen -t ed25519 -f ~/.ssh/devops-e2e -C "devops-e2e")
 ssh_public_key_path  = "~/.ssh/devops-e2e.pub"
 ssh_private_key_path = "~/.ssh/devops-e2e"
 
-# Administrative UI exposure (set false to force SSH-tunnel-only access)
-enable_direct_jenkins_access    = true
-enable_direct_argocd_access     = true
+# Administrative & optional Ingress exposure (recommended false -> use SSH tunnel via scripts/open-lab.ps1)
+enable_direct_jenkins_access    = false
+enable_direct_argocd_access     = false
 enable_direct_monitoring_access = false
+enable_direct_ingress_access    = false
 
 # Tool versions for EC2 bootstrap
 k3s_version    = "v1.31.4+k3s1"

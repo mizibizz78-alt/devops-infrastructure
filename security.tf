@@ -59,8 +59,9 @@ resource "aws_vpc_security_group_ingress_rule" "app_nodeports" {
   ip_protocol       = "tcp"
 }
 
-# Optional HTTP/HTTPS Ingress access (k3s Traefik) restricted to operator IP
+# Optional HTTP/HTTPS Ingress access (k3s Traefik) restricted to operator IP (disabled by default)
 resource "aws_vpc_security_group_ingress_rule" "http" {
+  count             = var.enable_direct_ingress_access ? 1 : 0
   security_group_id = aws_security_group.devops_server.id
   description       = "HTTP Ingress access from operator public IP"
   cidr_ipv4         = var.allowed_cidr
@@ -70,6 +71,7 @@ resource "aws_vpc_security_group_ingress_rule" "http" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "https" {
+  count             = var.enable_direct_ingress_access ? 1 : 0
   security_group_id = aws_security_group.devops_server.id
   description       = "HTTPS Ingress access from operator public IP"
   cidr_ipv4         = var.allowed_cidr

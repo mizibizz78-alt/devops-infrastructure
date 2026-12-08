@@ -1,0 +1,310 @@
+﻿{
+    "generated_at":  "2026-12-08 12:49:22 UTC",
+    "overall_health":  "HEALTHY",
+    "systemd":  {
+                    "docker":  "active",
+                    "jenkins":  "active",
+                    "k3s":  "active"
+                },
+    "environments":  [
+                         {
+                             "env":  "DEV",
+                             "namespace":  "dev",
+                             "port":  30080,
+                             "url":  "http://localhost:30080",
+                             "available":  true,
+                             "http_status":  200,
+                             "health_latency_ms":  1.35,
+                             "version":  "1.0.3-077fca1",
+                             "git_sha":  "077fca1",
+                             "digest":  "sha256:4dd0fd887fa49232f513a91916f19ae23c3e360662adc1c68d91c96d83dba5b7",
+                             "digest_short":  "sha256:4dd0fd887fa4...",
+                             "replicas":  "1/1",
+                             "uptime_seconds":  330.7
+                         },
+                         {
+                             "env":  "QA",
+                             "namespace":  "qa",
+                             "port":  30081,
+                             "url":  "http://localhost:30081",
+                             "available":  true,
+                             "http_status":  200,
+                             "health_latency_ms":  1.75,
+                             "version":  "1.0.3-077fca1",
+                             "git_sha":  "077fca1",
+                             "digest":  "sha256:4dd0fd887fa49232f513a91916f19ae23c3e360662adc1c68d91c96d83dba5b7",
+                             "digest_short":  "sha256:4dd0fd887fa4...",
+                             "replicas":  "1/1",
+                             "uptime_seconds":  331.0
+                         },
+                         {
+                             "env":  "PRD",
+                             "namespace":  "prd",
+                             "port":  30082,
+                             "url":  "http://localhost:30082",
+                             "available":  true,
+                             "http_status":  200,
+                             "health_latency_ms":  1.22,
+                             "version":  "1.0.3-077fca1",
+                             "git_sha":  "077fca1",
+                             "digest":  "sha256:4dd0fd887fa49232f513a91916f19ae23c3e360662adc1c68d91c96d83dba5b7",
+                             "digest_short":  "sha256:4dd0fd887fa4...",
+                             "replicas":  "2/2",
+                             "uptime_seconds":  331.2
+                         }
+                     ],
+    "jenkins":  {
+                    "job":  "devops-app-ci",
+                    "reachable":  true,
+                    "status":  "SUCCESS",
+                    "build_number":  3,
+                    "duration_sec":  66.6,
+                    "commit":  "077fca1",
+                    "timestamp":  "2026-12-08 12:24:09 UTC"
+                },
+    "argocd":  [
+                   {
+                       "name":  "devops-app-dev",
+                       "namespace":  "dev",
+                       "sync":  "Synced",
+                       "health":  "Healthy",
+                       "revision":  "1565248",
+                       "policy":  "Auto (Prune + Self-Heal)"
+                   },
+                   {
+                       "name":  "devops-app-prd",
+                       "namespace":  "prd",
+                       "sync":  "Synced",
+                       "health":  "Healthy",
+                       "revision":  "1565248",
+                       "policy":  "Manual Approval"
+                   },
+                   {
+                       "name":  "devops-app-qa",
+                       "namespace":  "qa",
+                       "sync":  "Synced",
+                       "health":  "Healthy",
+                       "revision":  "1565248",
+                       "policy":  "Auto (Prune + Self-Heal)"
+                   }
+               ],
+    "kubernetes":  {
+                       "namespaces":  {
+                                          "argocd":  {
+                                                         "running":  7,
+                                                         "total":  7
+                                                     },
+                                          "dev":  {
+                                                      "running":  1,
+                                                      "total":  1
+                                                  },
+                                          "monitoring":  {
+                                                             "running":  8,
+                                                             "total":  8
+                                                         },
+                                          "prd":  {
+                                                      "running":  2,
+                                                      "total":  2
+                                                  },
+                                          "qa":  {
+                                                     "running":  1,
+                                                     "total":  1
+                                                 }
+                                      },
+                       "pods":  [
+                                    {
+                                        "namespace":  "argocd",
+                                        "name":  "argocd-application-controller-0",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  2
+                                    },
+                                    {
+                                        "namespace":  "argocd",
+                                        "name":  "argocd-applicationset-controller-6b688d5c4f-hvgv9",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  2
+                                    },
+                                    {
+                                        "namespace":  "argocd",
+                                        "name":  "argocd-dex-server-5dfd67bb67-wm2xn",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  2
+                                    },
+                                    {
+                                        "namespace":  "argocd",
+                                        "name":  "argocd-notifications-controller-79c7b96c58-2m89g",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  2
+                                    },
+                                    {
+                                        "namespace":  "argocd",
+                                        "name":  "argocd-redis-648d946dd-5mkvq",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  2
+                                    },
+                                    {
+                                        "namespace":  "argocd",
+                                        "name":  "argocd-repo-server-764d477ccd-ngx8t",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  2
+                                    },
+                                    {
+                                        "namespace":  "argocd",
+                                        "name":  "argocd-server-6767446cb9-xl8p9",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  2
+                                    },
+                                    {
+                                        "namespace":  "dev",
+                                        "name":  "devops-app-57bfb6b67d-lbhjk",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  2
+                                    },
+                                    {
+                                        "namespace":  "monitoring",
+                                        "name":  "alertmanager-prometheus-kube-prometheus-alertmanager-0",
+                                        "ready":  "2/2",
+                                        "status":  "Running",
+                                        "restarts":  0
+                                    },
+                                    {
+                                        "namespace":  "monitoring",
+                                        "name":  "alloy-bx7bv",
+                                        "ready":  "2/2",
+                                        "status":  "Running",
+                                        "restarts":  0
+                                    },
+                                    {
+                                        "namespace":  "monitoring",
+                                        "name":  "loki-0",
+                                        "ready":  "2/2",
+                                        "status":  "Running",
+                                        "restarts":  0
+                                    },
+                                    {
+                                        "namespace":  "monitoring",
+                                        "name":  "prometheus-grafana-67cdd6d97f-f7t2b",
+                                        "ready":  "3/3",
+                                        "status":  "Running",
+                                        "restarts":  0
+                                    },
+                                    {
+                                        "namespace":  "monitoring",
+                                        "name":  "prometheus-kube-prometheus-operator-cd587997-rbzwr",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  0
+                                    },
+                                    {
+                                        "namespace":  "monitoring",
+                                        "name":  "prometheus-kube-state-metrics-787748cb4b-56hmr",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  0
+                                    },
+                                    {
+                                        "namespace":  "monitoring",
+                                        "name":  "prometheus-prometheus-kube-prometheus-prometheus-0",
+                                        "ready":  "2/2",
+                                        "status":  "Running",
+                                        "restarts":  0
+                                    },
+                                    {
+                                        "namespace":  "monitoring",
+                                        "name":  "prometheus-prometheus-node-exporter-t4lpm",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  0
+                                    },
+                                    {
+                                        "namespace":  "prd",
+                                        "name":  "devops-app-5fffc9b566-9hdmx",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  2
+                                    },
+                                    {
+                                        "namespace":  "prd",
+                                        "name":  "devops-app-5fffc9b566-9p8k9",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  2
+                                    },
+                                    {
+                                        "namespace":  "qa",
+                                        "name":  "devops-app-6c784574b6-57h6b",
+                                        "ready":  "1/1",
+                                        "status":  "Running",
+                                        "restarts":  2
+                                    }
+                                ]
+                   },
+    "host":  {
+                 "cpu_percent":  9.7,
+                 "cpu_cores":  2,
+                 "load_avg":  [
+                                  0.14,
+                                  1.05,
+                                  0.67
+                              ],
+                 "mem_total_gib":  7.59,
+                 "mem_used_gib":  3.44,
+                 "mem_avail_gib":  4.15,
+                 "mem_percent":  45.3,
+                 "swap_total_gib":  2.0,
+                 "swap_used_gib":  0.0,
+                 "disk_total_gb":  37.7,
+                 "disk_used_gb":  15.1,
+                 "disk_free_gb":  22.6,
+                 "disk_percent":  40.1,
+                 "uptime_human":  "0:05:57"
+             },
+    "prometheus":  {
+                       "reachable":  true,
+                       "by_env":  {
+                                      "dev":  {
+                                                  "request_rate_rps":  0.666,
+                                                  "p95_latency_ms":  9.5,
+                                                  "error_rate_pct":  0.0,
+                                                  "total_requests":  214
+                                              },
+                                      "qa":  {
+                                                 "request_rate_rps":  0.668,
+                                                 "p95_latency_ms":  9.5,
+                                                 "error_rate_pct":  0.0,
+                                                 "total_requests":  219
+                                             },
+                                      "prd":  {
+                                                  "request_rate_rps":  1.287,
+                                                  "p95_latency_ms":  9.5,
+                                                  "error_rate_pct":  0.0,
+                                                  "total_requests":  430
+                                              }
+                                  },
+                       "firing_alerts":  [
+                                             {
+                                                 "name":  "KubeCPUQuotaOvercommit",
+                                                 "namespace":  "",
+                                                 "severity":  "warning"
+                                             }
+                                         ]
+                   },
+    "links":  {
+                  "jenkins":  "http://localhost:8080/job/devops-app-ci/",
+                  "argocd":  "https://localhost:8443",
+                  "grafana":  "http://localhost:3000",
+                  "grafana_overview":  "http://localhost:3000/d/devops-platform-overview",
+                  "grafana_app":  "http://localhost:3000/d/python-app-metrics",
+                  "dev":  "http://localhost:30080",
+                  "qa":  "http://localhost:30081",
+                  "prd":  "http://localhost:30082"
+              }
+}

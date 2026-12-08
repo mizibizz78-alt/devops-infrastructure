@@ -66,9 +66,9 @@ variable "allowed_cidr" {
 }
 
 variable "instance_type" {
-  description = "EC2 instance type for the DevOps server (recommended default: t3.large for Jenkins + Docker + k3s + Argo CD + Monitoring)."
+  description = "EC2 instance type for the DevOps server (AWS Free Plan eligible default: m7i-flex.large — 2 vCPU, 8 GiB RAM, x86_64)."
   type        = string
-  default     = "t3.large"
+  default     = "m7i-flex.large"
 }
 
 variable "root_volume_size_gb" {
@@ -95,19 +95,25 @@ variable "ssh_private_key_path" {
 }
 
 variable "enable_direct_jenkins_access" {
-  description = "Allow direct inbound access to Jenkins port 8080 from allowed_cidr. Set false to access Jenkins exclusively via SSH tunnel."
+  description = "Allow direct inbound access to Jenkins port 8080 from allowed_cidr. Recommended false (access exclusively via SSH tunnel / open-lab.ps1)."
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "enable_direct_argocd_access" {
-  description = "Allow direct inbound access to Argo CD HTTPS NodePort 30443 from allowed_cidr. Set false to access Argo CD exclusively via SSH tunnel."
+  description = "Allow direct inbound access to Argo CD HTTPS NodePort 30443 from allowed_cidr. Recommended false (access exclusively via SSH tunnel / open-lab.ps1)."
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "enable_direct_monitoring_access" {
-  description = "Allow direct inbound access to Grafana NodePort 30300 from allowed_cidr. Recommended false (use SSH port-forwarding)."
+  description = "Allow direct inbound access to Grafana NodePort 30300 from allowed_cidr. Recommended false (access exclusively via SSH tunnel / open-lab.ps1)."
+  type        = bool
+  default     = false
+}
+
+variable "enable_direct_ingress_access" {
+  description = "Allow direct inbound HTTP/HTTPS (80/443) Ingress traffic from allowed_cidr. Recommended false unless an Ingress controller is explicitly exposed."
   type        = bool
   default     = false
 }

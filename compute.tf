@@ -58,6 +58,17 @@ resource "aws_instance" "devops_server" {
 
   user_data_replace_on_change = false
 
+  # Prevent accidental EC2 replacement when the instance is stopped (AWS clears
+  # associate_public_ip_address while stopped), when Canonical publishes a newer
+  # Ubuntu 24.04 AMI, or when bootstrap.sh is updated post-provisioning.
+  lifecycle {
+    ignore_changes = [
+      ami,
+      associate_public_ip_address,
+      user_data,
+    ]
+  }
+
   tags = merge(local.common_tags, {
     Name = "${local.name_prefix}-server"
     Role = "ci-cd-k3s-host"
