@@ -89,12 +89,56 @@ resource "aws_vpc_security_group_ingress_rule" "grafana" {
   ip_protocol       = "tcp"
 }
 
-# Outbound internet access for OS packages, container images, GitHub, and Docker Hub
-resource "aws_vpc_security_group_egress_rule" "all_outbound" {
+# Scoped outbound egress rules (HTTPS, HTTP apt mirrors, DNS, NTP) rather than unrestricted all-ports egress.
+# Destination 0.0.0.0/0 is required because Ubuntu apt, GitHub, Docker Hub, and Helm CDNs use dynamic IP ranges.
+resource "aws_vpc_security_group_egress_rule" "https_outbound" {
   security_group_id = aws_security_group.devops_server.id
-  description       = "Allow all outbound IPv4 traffic for package updates, GitHub, and Docker Hub"
-  cidr_ipv4         = "0.0.0.0/0"
-  ip_protocol       = "-1"
+  description       = "Allow outbound HTTPS (443) for package registries, GitHub, Docker Hub, and AWS APIs"
+  # trivy:ignore:AWS-0104
+  cidr_ipv4   = "0.0.0.0/0"
+  from_port   = 443
+  to_port     = 443
+  ip_protocol = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "http_outbound" {
+  security_group_id = aws_security_group.devops_server.id
+  description       = "Allow outbound HTTP (80) for Ubuntu/Debian APT repositories"
+  # trivy:ignore:AWS-0104
+  cidr_ipv4   = "0.0.0.0/0"
+  from_port   = 80
+  to_port     = 80
+  ip_protocol = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "dns_udp_outbound" {
+  security_group_id = aws_security_group.devops_server.id
+  description       = "Allow outbound DNS (UDP 53)"
+  # trivy:ignore:AWS-0104
+  cidr_ipv4   = "0.0.0.0/0"
+  from_port   = 53
+  to_port     = 53
+  ip_protocol = "udp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "dns_tcp_outbound" {
+  security_group_id = aws_security_group.devops_server.id
+  description       = "Allow outbound DNS (TCP 53)"
+  # trivy:ignore:AWS-0104
+  cidr_ipv4   = "0.0.0.0/0"
+  from_port   = 53
+  to_port     = 53
+  ip_protocol = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "ntp_outbound" {
+  security_group_id = aws_security_group.devops_server.id
+  description       = "Allow outbound NTP (UDP 123) for clock synchronization"
+  # trivy:ignore:AWS-0104
+  cidr_ipv4   = "0.0.0.0/0"
+  from_port   = 123
+  to_port     = 123
+  ip_protocol = "udp"
 }
 
 # Least-privilege IAM Role for the EC2 instance (supports AWS SSM Session Manager + read-only self-tags)

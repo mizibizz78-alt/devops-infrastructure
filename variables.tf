@@ -56,12 +56,12 @@ variable "availability_zone" {
 }
 
 variable "allowed_cidr" {
-  description = "Your public IP address in CIDR notation (e.g., 203.0.113.10/32). Never use 0.0.0.0/0."
+  description = "Your public IP address in /32 CIDR notation (e.g., 203.0.113.10/32). Never use 0.0.0.0/0."
   type        = string
 
   validation {
-    condition     = can(cidrhost(var.allowed_cidr, 0)) && var.allowed_cidr != "0.0.0.0/0"
-    error_message = "allowed_cidr must be a valid IPv4 CIDR block and must NOT be 0.0.0.0/0. Use <YOUR_PUBLIC_IP>/32."
+    condition     = can(cidrhost(var.allowed_cidr, 0)) && endswith(var.allowed_cidr, "/32") && var.allowed_cidr != "0.0.0.0/0"
+    error_message = "allowed_cidr must be a single-host IPv4 /32 CIDR block (e.g. <YOUR_PUBLIC_IP>/32) and never 0.0.0.0/0."
   }
 }
 

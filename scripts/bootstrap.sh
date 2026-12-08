@@ -59,9 +59,19 @@ log "Starting DevOps server bootstrap (Ubuntu 24.04 LTS)..."
 log "Pinned versions: k3s=${K3S_VERSION}, helm=${HELM_VERSION}, argocd=${ARGOCD_VERSION}"
 
 # ------------------------------------------------------------------------------
-# 1. OS Update & Core Packages
+# 1. OS Update, Swap Guardrail & Core Packages
 # ------------------------------------------------------------------------------
-log "Step 1/10: Updating OS packages and installing base utilities..."
+log "Step 1/10: Updating OS packages, configuring 2GB swap guardrail, and installing base utilities..."
+if [[ ! -f /swapfile ]]; then
+  fallocate -l 2G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=2048
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  if ! grep -q '/swapfile' /etc/fstab; then
+    echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  fi
+  sysctl -w vm.swappiness=10 >/dev/null || true
+fi
 apt-get update -y
 apt-get upgrade -y
 apt-get install -y --no-install-recommends \
