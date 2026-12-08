@@ -124,10 +124,9 @@ fi
 log "Step 3/10: Installing OpenJDK 21 and Jenkins LTS..."
 apt-get install -y --no-install-recommends fontconfig openjdk-21-jre-headless
 
-if [[ ! -f /etc/apt/keyrings/jenkins-keyring.asc ]]; then
-  curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key -o /etc/apt/keyrings/jenkins-keyring.asc
-  chmod a+r /etc/apt/keyrings/jenkins-keyring.asc
-fi
+# Jenkins rotated its repository signing key in 2026 (jenkins.io-2026.key)
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key -o /etc/apt/keyrings/jenkins-keyring.asc
+chmod a+r /etc/apt/keyrings/jenkins-keyring.asc
 
 cat <<EOF >/etc/apt/sources.list.d/jenkins.list
 deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/
