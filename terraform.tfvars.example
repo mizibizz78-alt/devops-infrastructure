@@ -1,0 +1,34 @@
+# Copy this file to terraform.tfvars (which is gitignored) and customize your values.
+# NEVER commit terraform.tfvars or private keys to Git.
+
+aws_region   = "eu-west-1"
+project_name = "devops-e2e"
+environment  = "lab"
+owner        = "your-username"
+
+# Replace with YOUR current public IPv4 address in /32 CIDR notation.
+# Check your IP in PowerShell: (Invoke-RestMethod https://checkip.amazonaws.com).Trim() + "/32"
+allowed_cidr = "203.0.113.10/32"
+
+# Networking
+vpc_cidr           = "10.20.0.0/16"
+public_subnet_cidr = "10.20.1.0/24"
+availability_zone  = "" # Leave blank to auto-select the first available AZ
+
+# Compute
+instance_type       = "t3.large"
+root_volume_size_gb = 40
+
+# SSH key pair (generate locally first: ssh-keygen -t ed25519 -f ~/.ssh/devops-e2e -C "devops-e2e")
+ssh_public_key_path  = "~/.ssh/devops-e2e.pub"
+ssh_private_key_path = "~/.ssh/devops-e2e"
+
+# Administrative UI exposure (set false to force SSH-tunnel-only access)
+enable_direct_jenkins_access    = true
+enable_direct_argocd_access     = true
+enable_direct_monitoring_access = false
+
+# Tool versions for EC2 bootstrap
+k3s_version    = "v1.31.4+k3s1"
+helm_version   = "v3.16.4"
+argocd_version = "v2.13.3"
